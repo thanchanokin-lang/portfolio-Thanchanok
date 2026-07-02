@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanchanok Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #003366;    /* สีน้ำเงิน มทร.อีสาน */
+            --accent-color: #FF8C00;     /* สีส้มแสด */
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Kanit', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.7; padding-top: 60px; }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 8%; box-shadow: 0 4px 20px rgba(0,0,0,0.03); z-index: 1000;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary-color); letter-spacing: 1px; }
+        .logo span { color: var(--accent-color); }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-color); }
+
+        /* Hero / Header Section */
+        .hero {
+            min-height: 75vh; display: flex; align-items: center; justify-content: space-between; padding: 4rem 8%;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 140, 0, 0.08), transparent 40%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 51, 102, 0.06), transparent 50%);
+        }
+
+        .hero-text { max-width: 60%; }
+        .badge { display: inline-block; background: rgba(0, 51, 102, 0.08); color: var(--primary-color); padding: 0.4rem 1.2rem; border-radius: 50px; font-weight: 500; font-size: 0.9rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent-color); }
+        .hero h1 { font-size: 3.2rem; line-height: 1.2; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .hero .en-name { font-size: 1.8rem; font-weight: 600; color: var(--text-light); margin-bottom: 1.5rem; font-family: 'Poppins', sans-serif; }
+        .hero p { font-size: 1.2rem; color: var(--text-light); margin-bottom: 1.5rem; }
+
+        /* พื้นที่ว่างด้านขวาสำหรับให้ผู้ใช้เอารูปใน Google Sites มาวาง */
+        .hero-space { width: 300px; height: 300px; }
+<img src="profile.jpg">
+
+        /* Layout ส่วนเนื้อหาทั่วไป */
+        section { padding: 5rem 8% 3rem 8%; max-width: 1300px; margin: 0 auto; }
+        .section-title { font-size: 2.2rem; color: var(--primary-color); margin-bottom: 3.5rem; position: relative; display: inline-block; }
+        .section-title::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60%; height: 4px; background: var(--accent-color); border-radius: 2px; }
+
+        .info-card { background: var(--card-bg); padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); border: 1px solid #f1f5f9; }
+        .info-card h3 { color: var(--primary-color); font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+        .info-card h3 i { color: var(--accent-color); }
+        .info-card p { font-size: 1.1rem; margin-bottom: 0.8rem; }
+
+        /* Skills Grid */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; }
+        .skill-item { background: var(--card-bg); padding: 2.5rem 1.5rem; text-align: center; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.01); border: 1px solid #e2e8f0; transition: all 0.3s ease; }
+        .skill-item:hover { transform: translateY(-5px); border-color: var(--accent-color); box-shadow: 0 10px 25px rgba(255, 140, 0, 0.1); }
+        .skill-item i { font-size: 2.8rem; color: var(--primary-color); margin-bottom: 1.2rem; }
+        .skill-item h4 { font-size: 1.25rem; margin-bottom: 0.6rem; color: var(--primary-color); }
+        .skill-item p { font-size: 0.95rem; color: var(--text-light); }
+
+        /* Projects Grid */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .project-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
+        .project-banner { height: 180px; background: linear-gradient(135deg, #002244, #003366); display: flex; align-items: center; justify-content: center; color: #ffffff; }
+        .project-banner.music { background: linear-gradient(135deg, #cc7000, #FF8C00); }
+        .project-banner i { font-size: 3.5rem; opacity: 0.8; }
+        .project-body { padding: 2rem; }
+        .project-body h3 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 0.8rem; }
+        .project-body p { color: var(--text-light); font-size: 1rem; }
+
+        /* Contact Section */
+        .contact-container { background: var(--primary-color); color: #ffffff; padding: 3.5rem; border-radius: 24px; text-align: center; box-shadow: 0 15px 40px rgba(0, 51, 102, 0.15); }
+        .contact-container h2 { font-size: 2.2rem; margin-bottom: 1rem; color: white; }
+        .contact-methods { display: flex; justify-content: center; gap: 3rem; margin-top: 2.5rem; flex-wrap: wrap; }
+        .contact-btn { display: flex; align-items: center; gap: 1rem; background: rgba(255, 255, 255, 0.1); padding: 1rem 2.5rem; border-radius: 50px; color: #ffffff; text-decoration: none; font-size: 1.2rem; font-weight: 500; transition: all 0.3s; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .contact-btn:hover { background: #ffffff; color: var(--primary-color); transform: scale(1.05); }
+        .contact-btn i { color: var(--accent-color); }
+
+        footer { text-align: center; padding: 3rem 0; color: var(--text-light); border-top: 1px solid #e2e8f0; margin-top: 4rem; }
+
+        /* รองรับขนาดหน้าจอมือถือ */
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .hero { flex-direction: column; text-align: center; padding-top: 4rem; gap: 2rem; }
+            .hero-text { max-width: 100%; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero .en-name { font-size: 1.4rem; margin-bottom: 1rem; }
+            .hero-space { display: none; } /* ซ่อนพื้นที่บนมือถือเพื่อจัดตำแหน่งใหม่ */
+            section { padding: 3rem 5% 1rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Thanchanok<span>.I</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#about">ประวัติการศึกษา</a></li>
+            <li><a href="#skills">ทักษะความสามารถ</a></li>
+            <li><a href="#projects">ผลงานเด่น</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <span class="badge">Portfolio ประวัติและผลงาน</span>
+            <h1>ธัญชนก อินทร์ค้ำ</h1>
+            <div class="en-name">Thanchanok Inkham</div>
+            <p>นักศึกษา สาขาภาษาอังกฤษเพื่อการสื่อสาร มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน มีใจรักในการสื่อสาร งานบริการต้อนรับส่วนสากล (Liaison) และหลงใหลในศิลปะด้านดนตรี พร้อมเปิดรับทุกโอกาสในการพัฒนาตนเองค่ะ</p>
+        </div>
+        
+        <div class="hero-space"></div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">ประวัติการศึกษา</h2>
+        <div class="info-card">
+            <h3><i class="fas fa-graduation-cap"></i> ระดับอุดมศึกษา</h3>
+            <p><strong>มหาวิทยาลัย:</strong> มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน (มทร.อีสาน)</p>
+            <p><strong>คณะ:</strong> คณะวิทยาศาสตร์และศิลปศาสตร์</p>
+            <p><strong>สาขาวิชา:</strong> ภาษาอังกฤษเพื่อการสื่อสาร (English for Communication)</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">ทักษะความสามารถ (Skills)</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <i class="fas fa-language"></i>
+                <h4>สื่อสารภาษาอังกฤษ</h4>
+                <p>มีทักษะในการใช้ภาษาอังกฤษเพื่อการติดต่อสื่อสาร การประสานงาน และการต้อนรับในระดับสากล</p>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-music"></i>
+                <h4>ทักษะด้านดนตรี</h4>
+                <p>มีความสามารถทางดนตรีที่หลากหลาย ผ่านประสบการณ์จริงทั้งวงโยทวาทิตและวงสตริง</p>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-users"></i>
+                <h4>การเข้าสังคม</h4>
+                <p>ปรับตัวเข้ากับผู้อื่นได้ง่าย มีมนุษยสัมพันธ์ดีเยี่ยม และพร้อมทำงานเป็นทีมในสภาพแวดล้อมที่หลากหลาย</p>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-star"></i>
+                <h4>กล้าแสดงออก</h4>
+                <p>มีความมั่นใจในการทำกิจกรรม การแสดงทักษะต่อหน้าสาธารณชน และรักในงานกิจกรรม</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">ผลงานเด่น (Projects)</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-banner">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="project-body">
+                    <h3>Liaison Officer (LO)</h3>
+                    <p>ได้รับโอกาสทำหน้าที่เจ้าหน้าที่ประสานงานและต้อนรับบุคคลสำคัญ ในงานแข่งขันมหกรรมกีฬาระดับนานาชาติอย่าง Asean Para Games ซึ่งช่วยฝึกฝนทักษะการใช้ภาษาอังกฤษและไหวพริบการแก้ปัญหาเฉพาะหน้า</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-banner music">
+                    <i class="fas fa-guitar"></i>
+                </div>
+                <div class="project-body">
+                    <h3>ประสบการณ์ด้านดนตรี</h3>
+                    <p>สร้างสรรค์กิจกรรมและความสุขผ่านเสียงดนตรีร่วมกับสถาบัน โดยมีประสบการณ์เป็นสมาชิกของ วงโยทวาทิต และเข้าร่วมการฟอร์มทีมฟอร์มวงในรูปแบบ วงสตริง เพื่อแสดงในงานสำคัญต่างๆ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <h2>ช่องทางการติดต่อ</h2>
+            <p>หากสนใจร่วมงาน แลกเปลี่ยน หรือสอบถามข้อมูลเพิ่มเติม สามารถติดต่อได้โดยตรงเลยค่ะ</p>
+            <div class="contact-methods">
+                <a href="tel:0644041209" class="contact-btn">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>064-404-1209</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Thanchanok Inkham. RMUTI Student Portfolio. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
